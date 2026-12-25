@@ -45,6 +45,7 @@ Refer to folder and file structure, and usage, for more detailed information.
 - [Installation](#installation)
 - [Requirements](#requirements)
 - [Folder and File Structure](#folder-and-file-structure)
+  - [Running migrations from another directory](#running-migrations-from-another-directory)
 - [Usage](#usage)
   - [Calling the command with no arguments:](#calling-the-command-with-no-arguments)
   - [Calling the command with arguments on a new app:](#calling-the-command-with-arguments-on-a-new-app)
