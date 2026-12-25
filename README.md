@@ -78,9 +78,9 @@ INSTALLED_APPS = [
 
 # Requirements
 
-At least a django 3.2 and python 3.7.
+Django 4.2 or later, and Python 3.9 or later.
 
-It may work in an older django, but we only test against supported versions.
+We test against Django 4.2, 5.1, and 5.2.
 
 # Folder and File Structure
 
