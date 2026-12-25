@@ -1,4 +1,6 @@
 import os
+import runpy
+from tempfile import TemporaryDirectory
 
 from tests.test_case import ManagementCommandTestCase
 
@@ -146,6 +148,20 @@ class EmployeesTestCase(ManagementCommandTestCase):
 SELECT 1 AS id, 42 AS employee_id, 'Kittens' AS name UNION 2 AS id, 314 AS employee_id, 'Puppies' AS name;
 """,
         )
+
+        # Import both migrations from outside the project, after the first SQL file was archived.
+        migrations_dir = os.path.abspath("tests/employees/migrations")
+        original_dir = os.getcwd()
+        with TemporaryDirectory() as other_dir:
+            try:
+                os.chdir(other_dir)
+                first = runpy.run_path(os.path.join(migrations_dir, "0003_create_view.py"))
+                second = runpy.run_path(os.path.join(migrations_dir, "0004_add_date_to_employee_likes.py"))
+            finally:
+                os.chdir(original_dir)
+        self.assertEqual(first["forward_sql_filename"], "view-employees_employeelikes-0003.sql")
+        self.assertEqual(second["reverse_sql"], first["forwards_sql"])
+        self.assertEqual(second["forwards_sql"], content)
 
         # Test creating a third view.  The contents from the first should be copied to the new view file.
         with open("tests/employees/sql/view-employees_employeelikes-latest.sql", "w") as f:
