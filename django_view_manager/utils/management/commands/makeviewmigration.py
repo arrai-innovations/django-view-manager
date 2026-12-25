@@ -350,7 +350,6 @@ class Command(BaseCommand):
     def _rewrite_migration(
         self,
         migrations_path,
-        sql_path,
         db_table_name,
         migration_name,
         forward_sql_filename,
@@ -381,7 +380,7 @@ class Command(BaseCommand):
                 '''"SELECT 'replace_forwards';"''', "forwards_sql"
             )
             lines[class_line_no - 1 : class_line_no] = [
-                f'\nsql_path = "{os.path.relpath(sql_path)}"\n',
+                '\nsql_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sql")\n',
                 f'forward_sql_filename = "{forward_sql_filename}"\n',
                 f'reverse_sql_filename = "{reverse_sql_filename}"\n' if reverse_sql_filename else "",
                 "\n",
@@ -497,7 +496,6 @@ class Command(BaseCommand):
             # Update the empty migration to use the `latest` sql view filename.
             self._rewrite_migration(
                 migrations_path,
-                sql_path,
                 db_table_name,
                 new_migration_name,
                 forward_sql_filename=latest_sql_filename,
@@ -519,7 +517,6 @@ class Command(BaseCommand):
             # Update the emtpy migration to use the `latest` sql view filename.
             self._rewrite_migration(
                 migrations_path,
-                sql_path,
                 db_table_name,
                 new_migration_name,
                 forward_sql_filename=latest_sql_filename,
