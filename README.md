@@ -45,6 +45,7 @@ Refer to folder and file structure, and usage, for more detailed information.
 - [Installation](#installation)
 - [Requirements](#requirements)
 - [Folder and File Structure](#folder-and-file-structure)
+  - [Running migrations from another directory](#running-migrations-from-another-directory)
 - [Usage](#usage)
   - [Calling the command with no arguments:](#calling-the-command-with-no-arguments)
   - [Calling the command with arguments on a new app:](#calling-the-command-with-arguments-on-a-new-app)
@@ -101,6 +102,21 @@ project_name
 ```
 
 The numbers in a filename are associated to the corresponding migration number, and are meant to be historic.
+
+## Running migrations from another directory
+
+Generated migrations locate the app's `sql` folder relative to the migration file. This lets you run
+`python project_name/manage.py migrate` from the parent directory as well as `python manage.py migrate`
+from inside the project.
+
+Older migrations may still contain a relative path such as `sql_path = "employees/sql"`. In each
+affected migration, replace that line with the following expression, keeping the existing `import os`.
+
+```python
+sql_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sql")
+```
+
+Keep the SQL filenames and contents unchanged, including those for historical migrations.
 
 # Usage
 
